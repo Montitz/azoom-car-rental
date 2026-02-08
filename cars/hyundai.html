@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hyundai Ioniq 6 | AZoom</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+  <div class="top-auth">
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="#" id="logoutLink" onclick="logout()" style="display:none;">Logout</a>
+  </div>
+
+  <!-- Logo / Site Name -->
+  <div class="logo">AZoom</div>
+  <div class="tagline">Drive Green. Drive Smart.</div>
+
+  <nav>
+    <a href="../index.html" class="btn-primary">Home</a>
+  </nav>
+</header>
+
+<main>
+  <section class="car-details">
+    <div class="car-detail-card">
+      <img src="../images/hyundai-large.jpg" alt="Hyundai Ioniq 6">
+      
+      <div class="car-info">
+        <h2>Hyundai Ioniq 6</h2>
+        <p class="car-subtitle">Streamlined Sedan • Efficient • Comfortable</p>
+
+        <h3>Key Features</h3>
+        <ul class="features">
+          <li>🔋 Range: 520 km</li>
+          <li>💺 Seats: 5</li>
+          <li>⚡ Charging: 18 mins (10% → 80%)</li>
+          <li>🚀 Power: 228 hp</li>
+        </ul>
+
+        <h3>Rental Rates</h3>
+        <table class="price-table">
+          <tr>
+            <th>Daily</th>
+            <th>Weekly</th>
+            <th>Monthly</th>
+          </tr>
+          <tr>
+            <td>$120</td>
+            <td>$750</td>
+            <td>$2800</td>
+          </tr>
+        </table>
+
+        <button class="btn" data-car="Hyundai Ioniq 6" onclick="bookCar(this)">
+          Book This Car
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 AZoom Car Rental</p>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

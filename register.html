@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account | AZoom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Create New Account</h1>
+  <nav>
+    <a href="index.html" class="btn-primary">Home</a>
+    <a href="login.html" class="btn-primary">Login</a>
+  </nav>
+</header>
+
+<main>
+  <section class="form-container">
+    <form onsubmit="return registerUser()">
+
+      <label>Name:</label>
+      <input type="text" required>
+
+      <label>Email:</label>
+      <input type="email" required>
+
+      <label>Password:</label>
+      <input type="password" required>
+
+      <button type="submit">Register</button>
+    </form>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

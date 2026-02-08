@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking Confirmation | AZoom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="top-auth">
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="#" id="logoutLink" onclick="logout()" style="display:none;">Logout</a>
+  </div>
+
+  <div class="logo">AZoom</div>
+  <div class="tagline">Drive Green. Drive Smart.</div>
+</header>
+
+<main>
+  <section class="form-container">
+    <div class="confirm-car">
+      <img id="confirmCarImage" src="" alt="Booked Car" style="max-width:300px; border-radius:10px; margin-bottom:15px;">
+    </div>
+
+    <h2>Booking Confirmed!</h2>
+    <p>Thank you for booking with <strong>AZoom Car Rental</strong>. Here’s a summary of your reservation:</p>
+
+    <div class="summary-box">
+      <p><strong>Name:</strong> <span id="confirmName"></span></p>
+      <p><strong>Email:</strong> <span id="confirmEmail"></span></p>
+      <p><strong>Car:</strong> <span id="confirmCar"></span></p>
+      <p><strong>Pickup Branch:</strong> <span id="confirmBranch"></span></p>
+      <p><strong>Rental Period:</strong> <span id="confirmPeriod"></span></p>
+      <p><strong>Total Cost:</strong> <span id="confirmCost"></span></p>
+      <p><strong>Payment:</strong> Credit Card ending in <span id="confirmCardLast4"></span></p>
+    </div>
+
+    <p>Please arrive at the selected branch at your rental start time and bring a valid ID.</p>
+
+    <a href="index.html" class="btn-primary">Return Home</a>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 AZoom Car Rental</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Fill confirmation data from sessionStorage
+  document.addEventListener('DOMContentLoaded', () => {
+    // Car image
+    document.getElementById('confirmCarImage').src = sessionStorage.getItem('bookingCarImage') || '';
+    
+    // Text details
+    document.getElementById('confirmName').textContent = sessionStorage.getItem('bookingName') || '';
+    document.getElementById('confirmEmail').textContent = sessionStorage.getItem('bookingEmail') || '';
+    document.getElementById('confirmCar').textContent = sessionStorage.getItem('bookingCar') || '';
+    document.getElementById('confirmBranch').textContent = sessionStorage.getItem('bookingBranch') || '';
+    document.getElementById('confirmPeriod').textContent = sessionStorage.getItem('bookingPeriod') || '';
+    document.getElementById('confirmCost').textContent = sessionStorage.getItem('bookingCost') || '';
+    
+    // Last 4 digits of card
+    const card = sessionStorage.getItem('bookingCard') || '';
+    document.getElementById('confirmCardLast4').textContent = card.slice(-4);
+  });
+</script>
+</body>
+</html>

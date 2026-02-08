@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book a Car | AZoom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="top-auth">
+    <a href="login.html" id="loginLink">Login</a>
+    <a href="#" id="logoutLink" onclick="logout()" style="display:none;">Logout</a>
+  </div>
+
+  <h1>Car Reservation</h1>
+  <nav>
+    <a href="index.html" class="btn-primary">Home</a>
+  </nav>
+</header>
+
+<main>
+  <section class="form-container">
+    <form onsubmit="return false;">
+
+      <h3>Booking Details</h3>
+
+      <label>Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <label>Car Category:</label>
+      <select id="carCategory" onchange="updateCarOptions()">
+        <option value="economy">Economy</option>
+        <option value="premium">Premium</option>
+      </select>
+
+      <label>Choose Car:</label>
+      <select id="car" onchange="updateRates(); liveCalculate();"></select>
+
+      <label>Pickup Branch:</label>
+      <select id="pickupBranch" required>
+        <option value="">Select Branch</option>
+        <option value="Ang Mo Kio">Ang Mo Kio</option>
+        <option value="Clementi">Clementi</option>
+      </select>
+
+      <div class="rate-box" id="rateBox"></div>
+
+      <label>Rental Start Date:</label>
+      <input type="date" id="startDate" required onchange="liveCalculate()">
+
+      <label>Rental End Date:</label>
+      <input type="date" id="endDate" required onchange="liveCalculate()">
+
+      <div id="summary" class="summary-box"></div>
+
+      <h3>Payment Details</h3>
+      <div class="card-box">
+
+        <label>Cardholder Name:</label>
+        <input type="text" id="cardName" placeholder="John Tan" required>
+        <span class="error-message" id="cardNameError"></span>
+
+        <label>Card Number:</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+        <span class="error-message" id="cardNumberError"></span>
+
+        <div class="card-row">
+          <div>
+            <label>Expiry (MM/YY):</label>
+            <input type="text" id="cardExpiry" placeholder="08/28" maxlength="5" required>
+            <span class="error-message" id="cardExpiryError"></span>
+          </div>
+
+          <div>
+            <label>CVV:</label>
+            <input type="password" id="cardCVV" placeholder="123" maxlength="4" required>
+            <span class="error-message" id="cardCVVError"></span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="confirmBooking()">Confirm Booking</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 AZoom Car Rental</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

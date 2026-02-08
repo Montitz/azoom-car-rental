@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | AZoom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Customer Login</h1>
+  <nav>
+    <a href="index.html" class="btn-primary">Home</a>
+  </nav>
+</header>
+
+<main>
+  <section class="form-container">
+    <form onsubmit="return loginCheck()">
+
+      <label>Username:</label>
+      <input type="text" id="username" required>
+
+      <label>Password:</label>
+      <input type="password" id="password" required>
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <!-- New register prompt below the form -->
+    <p class="register-prompt">
+      Don't have an account? 
+      <a href="register.html">Create one</a>
+    </p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
