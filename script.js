@@ -14,16 +14,101 @@ if (window.location.pathname.includes("booking.html")) {
 // =======================
 // LOGIN / LOGOUT UI
 // =======================
-
 document.addEventListener("DOMContentLoaded", () => {
-  const isLoggedIn = sessionStorage.getItem("loggedIn");
+  const isLoggedIn = sessionStorage.getItem("loggedIn") === "true";
+
   const loginLink = document.getElementById("loginLink");
+  const signupLink = document.getElementById("signupLink");
   const logoutLink = document.getElementById("logoutLink");
 
-  if (loginLink && logoutLink) {
+  if (loginLink && signupLink && logoutLink) {
     loginLink.style.display = isLoggedIn ? "none" : "inline";
+    signupLink.style.display = isLoggedIn ? "none" : "inline";
     logoutLink.style.display = isLoggedIn ? "inline" : "none";
   }
+
+  const bookingsDropdown = document.getElementById('bookingsDropdown');
+  const bookingsBtn = document.getElementById('bookingsBtn');
+  const bookingsListDropdown = document.getElementById('bookingsListDropdown');
+
+  if (bookingsDropdown && bookingsBtn && bookingsListDropdown) {
+    const allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+
+    if (isLoggedIn) {
+      bookingsDropdown.style.display = 'inline-block';
+
+      let html = '';
+      if (allBookings.length === 0) {
+        html = `<p class="empty-booking">No current bookings.</p>`;
+      } else {
+        const current = allBookings[0]; // show only the first/current booking
+        html = `
+          <div class="booking-item" id="currentBookingItem">
+            <strong>${current.car}</strong><br>
+            Pickup: ${current.branch}<br>
+            Period: ${current.period}<br>
+            Total: ${current.cost}<br>
+          </div>
+        `;
+
+        // Make the booking clickable to open bookings-record.html
+        setTimeout(() => {
+          const bookingItem = document.getElementById('currentBookingItem');
+          if (bookingItem) {
+            bookingItem.style.cursor = 'pointer';
+            bookingItem.addEventListener('click', () => {
+              window.location.href = "bookings-record.html";
+            });
+          }
+        }, 0);
+      }
+
+      bookingsListDropdown.innerHTML = html;
+
+      bookingsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bookingsListDropdown.classList.toggle('show');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!bookingsDropdown.contains(e.target)) {
+          bookingsListDropdown.classList.remove('show');
+        }
+      });
+    } else {
+      bookingsDropdown.style.display = 'none';
+    }
+  }
+});
+
+// ============================
+// RETURN PROCESSING (GLOBAL)
+// ============================
+
+function processReturn(index) {
+  let allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+
+  if (!allBookings[index]) return;
+
+  if (!confirm(`Return ${allBookings[index].car}?`)) return;
+
+  allBookings.splice(index, 1);
+  sessionStorage.setItem('allBookings', JSON.stringify(allBookings));
+
+  location.reload();
+}
+
+// ============================
+// DROPDOWN TOGGLE (GLOBAL)
+// ============================
+
+function toggleBookingsDropdown(show) {
+  const dropdown = document.getElementById('bookingsListDropdown');
+  if (!dropdown) return;
+  dropdown.classList.toggle('show', show);
+}
+
+
 
   const carCategory = document.getElementById("carCategory");
   const carSelect   = document.getElementById("car");
@@ -44,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // =======================
   // Pre-select car if coming from car page
   // =======================
+  document.addEventListener("DOMContentLoaded", () => {
   const selectedCar = sessionStorage.getItem("selectedCar");
 
   if (selectedCar && carCategory && carSelect) {
@@ -292,7 +378,7 @@ cardCVVInput.addEventListener('input', function() {
 
 
 // =================================
-// 
+// Booking Confirmation
 // =================================
 
 // Format YYYY-MM-DD → DD/MM/YYYY
@@ -333,11 +419,10 @@ function confirmBooking() {
 
   if (missing.length > 0) {
     alert("Please fill out all required fields before confirming your booking.");
-    // Scroll to first missing field (optional, improves UX)
     document.getElementById(missing[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  
+
   const name     = document.getElementById('name').value.trim();
   const email    = document.getElementById('email').value.trim();
   const category = document.getElementById('carCategory').value;
@@ -351,12 +436,13 @@ function confirmBooking() {
   const cardCVV  = document.getElementById('cardCVV').value.trim();
   const costText = document.querySelector('#summary .price')?.textContent || "$0";
 
+  // Final check for empty fields
   if (!name || !email || !category || !car || !branch || !start || !end || !cardName || !cardNum || !cardExp || !cardCVV) {
     alert("Please fill out all fields before confirming your booking.");
     return;
   }
 
-  // Store form inputs
+  // ================= Store current booking for booking confirmation =================
   sessionStorage.setItem('bookingCarImage', carImages[car] || '');
   sessionStorage.setItem('bookingName', name);
   sessionStorage.setItem('bookingEmail', email);
@@ -367,9 +453,238 @@ function confirmBooking() {
   sessionStorage.setItem('bookingCost', costText);
   sessionStorage.setItem('bookingCard', cardNum);
 
-  // Redirect
+  // ================= Store all bookings in session =================
+  const allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+
+  allBookings.push({
+    name: name,
+    email: email,
+    category: category,
+    car: car,
+    branch: branch,
+    period: `${formatDate(start)} to ${formatDate(end)}`,
+    cost: costText,
+    card: cardNum,
+    carImage: carImages[car] || '',
+    status: "Booked" // use this to track returned cars later
+  });
+
+  sessionStorage.setItem('allBookings', JSON.stringify(allBookings));
+
+  // Redirect to booking confirmation
   window.location.href = "booking-confirmation.html";
 }
 
+function loadBookingConfirmation() {
+  const confirmCarImage = document.getElementById('confirmCarImage');
+  if (!confirmCarImage) return; // only run on confirmation page
+
+  confirmCarImage.src = sessionStorage.getItem('bookingCarImage') || '';
+  document.getElementById('confirmName').textContent = sessionStorage.getItem('bookingName') || '';
+  document.getElementById('confirmEmail').textContent = sessionStorage.getItem('bookingEmail') || '';
+  document.getElementById('confirmCar').textContent = sessionStorage.getItem('bookingCar') || '';
+  document.getElementById('confirmBranch').textContent = sessionStorage.getItem('bookingBranch') || '';
+  document.getElementById('confirmPeriod').textContent = sessionStorage.getItem('bookingPeriod') || '';
+  document.getElementById('confirmCost').textContent = sessionStorage.getItem('bookingCost') || '';
+
+  const card = sessionStorage.getItem('bookingCard') || '';
+  document.getElementById('confirmCardLast4').textContent = card.slice(-4);
+}
+
+function loadBookingsDropdown() {
+  const dropdown = document.getElementById('bookingsListDropdown');
+  if (!dropdown) return; // only run if dropdown exists
+
+  const allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+  dropdown.innerHTML = '';
+
+  allBookings.forEach((b, i) => {
+    const div = document.createElement('div');
+    div.className = 'booking-item';
+    div.textContent = `${b.car} (${b.period}) - ${b.status}`;
+    dropdown.appendChild(div);
+  });
+
+  if (allBookings.length > 0) {
+    document.getElementById('bookingsDropdown').style.display = 'block';
+  }
+}
+
+function loadBookingRecords() {
+  const container = document.getElementById('bookingsList'); // your bookings page container
+  if (!container) return;
+
+  const allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+  container.innerHTML = '';
+
+  if (allBookings.length === 0) {
+    container.innerHTML = '<p>No bookings found.</p>';
+  } else {
+    allBookings.forEach((b, i) => {
+      container.innerHTML += `
+        <div class="booking-card" id="booking-${i}">
+          <p><strong>Booking ${i+1}</strong> - Status: ${b.status || 'Booked'}</p>
+          <img src="${b.carImage}" alt="${b.car}" class="booking-car-image">
+          <p>Name: ${b.name}</p>
+          <p>Car: ${b.car}</p>
+          <p>Pickup: ${b.branch}</p>
+          <p>Period: ${b.period}</p>
+          <p>Total: ${b.cost}</p>
+          ${b.status !== 'Returned' ? `<button onclick="showInspectionPanel(${i})" class="return-btn">Return Car</button>` : `<span class="returned-label">Returned</span>`}
+          <div id="inspection-${i}" class="inspection-panel"></div>
+        </div>
+      `;
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadBookingConfirmation();  // only fills confirmation page if present
+  loadBookingsDropdown();     // only fills dropdown if present
+  loadBookingRecords();       // only fills bookings/return page if present
+});
+
+// =================================
+// Return
+// =================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  const bookingsList = document.getElementById('bookingsList');
+  bookingsList.innerHTML = '';
+
+  const allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+
+  if (allBookings.length === 0) {
+    bookingsList.innerHTML = '<p>No bookings found.</p>';
+  } else {
+    allBookings.forEach((b, i) => {
+      bookingsList.innerHTML += `
+        <div class="booking-card" id="booking-${i}">
+          <p><strong>Booking ${i+1}</strong> - Status: ${b.status || 'Booked'}</p>
+          <img src="${b.carImage}" alt="${b.car}" class="booking-car-image">
+          <p>Name: ${b.name}</p>
+          <p>Car: ${b.car}</p>
+          <p>Pickup: ${b.branch}</p>
+          <p>Period: ${b.period}</p>
+          <p>Total: ${b.cost}</p>
+          ${b.status !== 'Returned' ? `<button onclick="showInspectionPanel(${i})" class="return-btn">Return Car</button>` : `<span class="returned-label">Returned</span>`}
+          <div id="inspection-${i}" class="inspection-panel"></div>
+        </div>
+      `;
+    });
+  }
+});
+
+function showInspectionPanel(index) {
+  const allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+  const panel = document.getElementById(`inspection-${index}`);
+  if (!panel) return;
+
+  const baseCost = parseFloat(allBookings[index].cost.replace('$','')) || 0;
+
+  panel.innerHTML = `
+    <p>Inspecting <strong>${allBookings[index].car}</strong></p>
+    <label>Damage cost: $</label>
+    <input type="number" id="damage-${index}" min="0" value="0">
+    <span id="total-${index}"> | Final Total: $${baseCost.toFixed(2)}</span><br><br>
+    <button onclick="confirmReturn(${index})" class="confirm-btn">Confirm Payment & Return</button>
+    <button onclick="hideInspectionPanel(${index})" class="cancel-btn">Cancel</button>
+  `;
+  panel.style.display = 'block';
+
+  const damageInput = document.getElementById(`damage-${index}`);
+  damageInput.addEventListener('input', () => {
+    const damage = parseFloat(damageInput.value) || 0;
+    document.getElementById(`total-${index}`).textContent = ` | Final Total: $${(baseCost + damage).toFixed(2)}`;
+  });
+}
+
+function hideInspectionPanel(index) {
+  const panel = document.getElementById(`inspection-${index}`);
+  if (panel) panel.style.display = 'none';
+}
+
+function confirmReturn(index) {
+  let allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+  if (!allBookings[index]) return;
+
+  const damage = parseFloat(document.getElementById(`damage-${index}`).value) || 0;
+  const baseCost = parseFloat(allBookings[index].cost.replace('$','')) || 0;
+  const finalTotal = baseCost + damage;
+
+  if (!confirm(`Total payment $${finalTotal.toFixed(2)}. Confirm return?`)) return;
+
+  allBookings[index].status = 'Returned';
+  allBookings[index].damageCost = damage.toFixed(2);
+  allBookings[index].finalTotal = finalTotal.toFixed(2);
+
+  sessionStorage.setItem('allBookings', JSON.stringify(allBookings));
+  location.reload();
+}
 
 
+// =======================
+// HEADER: LOGIN & BOOKINGS DROPDOWN
+// =======================
+document.addEventListener("DOMContentLoaded", () => {
+  const isLoggedIn = sessionStorage.getItem("loggedIn") === "true";
+
+  // Header links
+  const loginLink = document.getElementById("loginLink");
+  const logoutLink = document.getElementById("logoutLink");
+
+  if (loginLink) loginLink.style.display = isLoggedIn ? "none" : "inline";
+  if (logoutLink) logoutLink.style.display = isLoggedIn ? "inline" : "none";
+
+  // Bookings dropdown
+  const bookingsDropdown = document.getElementById('bookingsDropdown');
+  const bookingsBtn = document.getElementById('bookingsBtn');
+  const bookingsListDropdown = document.getElementById('bookingsListDropdown');
+
+  if (bookingsDropdown && bookingsBtn && bookingsListDropdown) {
+    const allBookings = JSON.parse(sessionStorage.getItem('allBookings') || '[]');
+
+    if (allBookings.length > 0) {
+      bookingsDropdown.style.display = 'inline-block';
+
+      // Populate dropdown with all bookings
+      bookingsListDropdown.innerHTML = allBookings.map((b, i) => {
+        return `
+          <div class="booking-item" id="booking-${i}" style="cursor:pointer">
+            <strong>${b.car}</strong><br>
+            Pickup: ${b.branch}<br>
+            Period: ${b.period}<br>
+            Total: ${b.cost}<br>
+            Status: ${b.status || 'Booked'}
+          </div>
+        `;
+      }).join('');
+
+      // Click to go to bookings record page
+      allBookings.forEach((b, i) => {
+        const item = document.getElementById(`booking-${i}`);
+        if (item) {
+          item.addEventListener('click', () => {
+            window.location.href = "bookings-record.html";
+          });
+        }
+      });
+
+      // Toggle dropdown
+      bookingsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bookingsListDropdown.classList.toggle('show');
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!bookingsDropdown.contains(e.target)) {
+          bookingsListDropdown.classList.remove('show');
+        }
+      });
+
+    } else {
+      bookingsDropdown.style.display = 'none'; // hide if no bookings
+    }
+  }
+});

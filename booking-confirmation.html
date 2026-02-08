@@ -13,7 +13,7 @@
     <a href="#" id="logoutLink" onclick="logout()" style="display:none;">Logout</a>
   </div>
 
-  <div class="logo">AZoom</div>
+  <div class="logo"><img src="images/logo.png" alt="AZoom Logo" class="logo-img"></div>
   <div class="tagline">Drive Green. Drive Smart.</div>
 </header>
 
@@ -65,6 +65,7 @@
     const card = sessionStorage.getItem('bookingCard') || '';
     document.getElementById('confirmCardLast4').textContent = card.slice(-4);
   });
+</script>
 </script>
 </body>
 </html>

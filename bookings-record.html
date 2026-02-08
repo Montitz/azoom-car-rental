@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Bookings | AZoom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="top-auth">
+    <a href="#" id="logoutLink" onclick="logout()">Logout</a>
+  </div>
+
+  <div class="logo"><img src="images/logo.png" alt="AZoom Logo" class="logo-img"></div>
+  <div class="tagline">Drive Green. Drive Smart.</div>
+
+  <nav>
+    <a href="index.html" class="btn-primary">Home</a>
+  </nav>
+</header>
+
+<main>
+  <section class="form-container">
+    <h2>Your Current Bookings</h2>
+    <div id="bookingsList" class="summary-box"></div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 AZoom Car Rental</p>
+</footer>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+  loadBookingRecords();
+});
+</script>
+</body>
+</html>
+

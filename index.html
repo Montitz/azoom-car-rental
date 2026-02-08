@@ -9,12 +9,22 @@
 
 <header>
   <div class="top-auth">
+    <a href="register.html" id="signupLink">Sign Up</a>
     <a href="login.html" id="loginLink">Login</a>
+
+    <!-- Bookings Icon / Dropdown -->
+    <div id="bookingsDropdown" class="bookings-dropdown">
+      <button id="bookingsBtn" class="top-auth-btn">Bookings ▼</button>
+      <div id="bookingsListDropdown" class="bookings-list">
+        <p class="bookings-loading">Loading...</p>
+      </div>
+    </div> 
+  
     <a href="#" id="logoutLink" onclick="logout()" style="display:none;">Logout</a>
   </div>
 
   <!-- Logo / Site Name -->
-  <div class="logo">AZoom</div>
+  <div class="logo"><img src="images/logo.png" alt="AZoom Logo" class="logo-img"></div>
   <div class="tagline">Drive Green. Drive Smart.</div>
 
   <nav>
@@ -149,5 +159,3 @@
 <script src="script.js"></script>
 </body>
 </html>
-
-

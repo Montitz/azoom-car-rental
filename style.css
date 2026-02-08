@@ -39,6 +39,16 @@ p {
   to { opacity: 1; }
 }
 
+.logo img.logo-img {
+  width: 250px;       /* make bigger */
+  height: auto;
+  display: block;     /* remove inline spacing */
+  object-fit: contain; 
+  margin-bottom: -70px;  /* negative margin to pull it up */
+  margin-top: -70px;  /* negative margin to pull it up */
+  margin-left: -10px;
+}
+
 /* ================= GLOBAL TEXT IMPROVEMENTS ================= */
 
 body {
@@ -138,6 +148,129 @@ header .tagline {
   background: rgba(255,255,255,0.15);
   border-color: rgba(255,255,255,0.6);
   transform: translateY(-1px);
+}
+
+
+/* ================= BOOKINGS DROPDOWN ================= */
+
+#bookingsListDropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  color: #000;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  min-width: 260px;
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 1000;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#bookingsListDropdown.show {
+  display: block;
+}
+
+#bookingsBtn {
+  padding: 6px 12px;       /* reduce padding so height matches Logout button */
+  font-size: 0.85rem;
+  border-radius: 20px;     /* same rounded style as top-auth buttons */
+  background-color: #22c55e; 
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+/* Hover effect */
+#bookingsBtn:hover {
+  background-color: #16a34a;
+}
+
+.booking-item {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.9rem;
+}
+
+.booking-item:last-child {
+  border-bottom: none;
+}
+
+.booking-item button {
+  margin-top: 6px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* ================= BOOKLINGS RECORD ================= */
+
+.booking-card {
+  padding: 15px; 
+  margin-bottom: 15px; 
+  background: #f4f7fb; 
+  border-radius: 8px; 
+  position: relative;
+}
+
+.booking-car-image {
+  width: 150px;
+  border-radius: 8px;
+  margin-bottom: 5px;
+}
+
+.return-btn {
+  margin-top: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #4CAF50;
+  color: white;
+  border: none;
+}
+
+.returned-label {
+  color: green;
+  font-weight: bold;
+}
+
+.inspection-panel {
+  display: none;
+  background: #fffbe6; 
+  padding: 10px; 
+  margin-top: 10px; 
+  border: 1px solid #ffd700; 
+  border-radius: 6px;
+}
+
+.inspection-panel input {
+  width: 80px;
+  margin-right: 10px;
+}
+
+.inspection-panel .confirm-btn {
+  padding: 5px 10px;
+  margin-right: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #4CAF50;
+  color: white;
+  border: none;
+}
+
+.inspection-panel .cancel-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  background: #f44336;
+  color: white;
+  border: none;
 }
 
 
@@ -340,6 +473,7 @@ footer {
   margin-top: 4px;
   min-height: 18px; /* keeps space even if no error */
 }
+
 
 /* ================= FORMS ================= */
 
